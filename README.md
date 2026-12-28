@@ -317,3 +317,7 @@ Eight years of enterprise data and platform engineering across regulated rail an
 ## License
 
 MIT
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for the OWASP LLM Top 10 (2025) mapping and known gaps (reference implementation; not hardened for public deployment).
