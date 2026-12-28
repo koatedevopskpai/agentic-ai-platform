@@ -2,20 +2,22 @@
 # src/services/tools.py — Agent Tool Definitions
 # =============================================================================
 # Context:
-#   Three LangChain tools the agent can invoke: calculate
-#   (math expressions), analyze_text (text statistics), and
-#   knowledge_base (internal Q&A). All run offline with no
-#   external API dependencies.
+#   Three LangChain tools the agent can invoke: calculate_expression
+#   (math expressions), analyze_text_statistics (text statistics), and
+#   search_knowledge_base (internal Q&A). All run offline with no
+#   external API dependencies. Names follow the repo naming convention:
+#   lowercase verb_noun snake_case, unique, with a description that says
+#   what the tool returns and when to use it.
 #
 # Architectural Reasoning:
 #   - @tool decorator from LangChain: provides automatic schema
 #     generation from function signatures + docstrings, binds to
 #     LLM function-calling, and supports .invoke() for direct
 #     execution. Adding a tool is a one-function change.
-#   - calculate uses a restricted eval with a whitelist (math
+#   - calculate_expression uses a restricted eval with a whitelist (math
 #     module, builtins blocked). Safe for user-provided expressions
 #     that need math operations; not safe for arbitrary code.
-#   - knowledge_base uses simple keyword matching over a hardcoded
+#   - search_knowledge_base uses simple keyword matching over a hardcoded
 #     dict. No vector DB, no embedding cost, zero dependencies.
 #     For portfolio demo, keyword coverage > semantic search.
 #   - TOOL_MAP dict bridges tool name strings to callable objects
@@ -26,7 +28,7 @@
 #   - Restricted eval vs AST parsing. Eval is simpler but cannot
 #     provide safe error messages for syntax errors. AST parsing
 #     (ast.parse + whitelist walk) would be safer but ~4x more code.
-#   - Keyword matching vs vector search for knowledge_base. Vector
+#   - Keyword matching vs vector search for search_knowledge_base. Vector
 #     search handles synonyms and phrasing differences. Keyword
 #     matching is deterministic and works with zero setup — the
 #     right choice for a portfolio demo.
@@ -50,8 +52,8 @@ logger = logging.getLogger(__name__)
 
 
 @tool
-def calculate(expression: str) -> str:
-    """Evaluate a mathematical expression. Input must be a valid Python math expression using +, -, *, /, **, math.sqrt, math.sin, etc."""
+def calculate_expression(expression: str) -> str:
+    """Evaluate a mathematical expression. Read-only. Use when the task requires arithmetic, powers or math functions. Input must be a valid Python math expression using +, -, *, /, **, math.sqrt, math.sin, etc."""
     allowed_names = {
         "abs": abs, "round": round, "min": min, "max": max,
         "sum": sum, "int": int, "float": float,
@@ -65,8 +67,8 @@ def calculate(expression: str) -> str:
 
 
 @tool
-def analyze_text(text: str) -> str:
-    """Analyze text and return statistics: word count, character count, sentence count, estimated reading time, and unique words."""
+def analyze_text_statistics(text: str) -> str:
+    """Analyze text and return statistics. Read-only. Use when word count, character count, sentence count, estimated reading time or unique words are needed."""
     words = text.split()
     word_count = len(words)
     char_count = len(text)
@@ -83,8 +85,8 @@ def analyze_text(text: str) -> str:
 
 
 @tool
-def knowledge_base(query: str) -> str:
-    """Search the internal knowledge base for information about AI engineering, software architecture, and best practices."""
+def search_knowledge_base(query: str) -> str:
+    """Search the internal knowledge base for information. Read-only. Use when the task asks about AI engineering, software architecture or best practices."""
     knowledge: dict[str, str] = {
         "rag": (
             "Retrieval-Augmented Generation (RAG) combines retrieval from a vector database "
@@ -143,9 +145,9 @@ def knowledge_base(query: str) -> str:
 
 
 TOOL_MAP: dict[str, Any] = {
-    "calculate": calculate,
-    "analyze_text": analyze_text,
-    "knowledge_base": knowledge_base,
+    "calculate_expression": calculate_expression,
+    "analyze_text_statistics": analyze_text_statistics,
+    "search_knowledge_base": search_knowledge_base,
 }
 
 

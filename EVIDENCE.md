@@ -13,7 +13,7 @@ run recorded in [`evidence/`](evidence/). No claim is asserted without a locatio
 ## What it is
 
 A FastAPI agent-orchestration reference build. A ReAct-style loop (observe → think → act)
-drives a small tool registry — `calculate`, `analyze_text`, `knowledge_base` — and every
+drives a small tool registry — `calculate_expression`, `analyze_text_statistics`, `search_knowledge_base` — and every
 step is captured as a Pydantic execution trace with tool calls, timing and tokens. A
 Streamlit dashboard reads the same data for observability.
 
@@ -31,7 +31,7 @@ Streamlit dashboard reads the same data for observability.
 | Area | Source |
 |---|---|
 | ReAct loop with a configurable iteration cap | [`src/services/agent_workflow.py`](src/services/agent_workflow.py) |
-| Tool registry — `calculate`, `analyze_text`, `knowledge_base` | [`src/services/tools.py`](src/services/tools.py) |
+| Tool registry — `calculate_expression`, `analyze_text_statistics`, `search_knowledge_base` | [`src/services/tools.py`](src/services/tools.py) |
 | Execution trace and API models | [`src/models/agent.py`](src/models/agent.py) |
 | REST layer — `GET /api/v1/health`, `POST /api/v1/workflow/execute` | [`src/api/`](src/api/) |
 | Observability dashboard | [`streamlit_app.py`](streamlit_app.py) |
@@ -126,7 +126,7 @@ here. That is the honest boundary of this repository's evidence.
 
 - **Agent quality.** No real model call is recorded anywhere. Tool selection, reasoning
   and answer quality are all unverified.
-- **Tool correctness.** `calculate`, `analyze_text` and `knowledge_base` are not
+- **Tool correctness.** `calculate_expression`, `analyze_text_statistics` and `search_knowledge_base` are not
   asserted to produce correct output; only that calls to them are traced.
 - **The dashboard.** `streamlit_app.py` is never run in CI.
 - **The container.** `Dockerfile` and `docker-compose.yml` exist but **CI does not build

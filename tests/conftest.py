@@ -66,7 +66,7 @@ class MockChatOpenAI:
             return AIMessage(
                 content="I need to calculate the square root of 144 first.",
                 tool_calls=[
-                    {"id": "call_1", "name": "calculate", "args": {"expression": "math.sqrt(144)"}},
+                    {"id": "call_1", "name": "calculate_expression", "args": {"expression": "math.sqrt(144)"}},
                 ],
             )
         elif self._call_count == 2:

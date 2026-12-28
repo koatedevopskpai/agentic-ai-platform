@@ -30,7 +30,7 @@ This platform proves I know:
 | Feature | Description | Technology |
 |---------|-------------|------------|
 | **ReAct Agent Loop** | Observe-think-act cycle with configurable max iterations | LangGraph-style custom orchestrator |
-| **Tool-Use Engine** | Agent calls tools (calculate, analyze, retrieve) during reasoning | LangChain `@tool` decorators |
+| **Tool-Use Engine** | Agent calls tools (`calculate_expression`, `analyze_text_statistics`, `search_knowledge_base`) during reasoning | LangChain `@tool` decorators |
 | **Execution Trace** | Per-step thought + tool calls logged with timing and tokens | Pydantic models |
 | **Streamlit Dashboard** | Visual agent interaction with metrics, traces, charts | Streamlit + Plotly |
 | **Structured Logging** | Full observability: step, tool, token, and timing data | Python logging + pydantic |
@@ -71,11 +71,11 @@ This platform proves I know:
 │  │         (Loop until final answer or max iterations)      │        │
 │  └──────────────────────────────────────────────────────────┘        │
 │                                                                       │
-│  Tool Registry:                                                       │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐       │
-│  │  calculate() │  │ analyze_text│  │  knowledge_base()    │       │
-│  │  (math eval) │  │ (text stats) │  │  (keyword retrieval) │       │
-│  └──────────────┘  └──────────────┘  └──────────────────────┘       │
+│                                                                     │
+│  Tool Registry (verb_noun tool names):                              │
+│    calculate_expression       (math evaluation)                     │
+│    analyze_text_statistics    (text statistics)                     │
+│    search_knowledge_base      (keyword retrieval)                   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -170,7 +170,7 @@ Response includes the final answer plus a full execution trace (per-step thought
       "thought": "I need to calculate this...",
       "tool_calls": [
         {
-          "tool": "calculate",
+          "tool": "calculate_expression",
           "input": "15 * 24 + 7",
           "output": "367",
           "duration_ms": 45
@@ -201,7 +201,7 @@ agentic-ai-platform/
 │   ├── models/
 │   │   └── agent.py            # Pydantic models: WorkflowRequest, WorkflowResponse, AgentStep, ToolCallLog
 │   └── services/
-│       ├── tools.py            # @tool functions: calculate, analyze_text, knowledge_base
+│       ├── tools.py            # @tool functions: calculate_expression, analyze_text_statistics, search_knowledge_base
 │       └── agent_workflow.py   # ReAct reasoning loop (AgenticWorkflowService)
 ├── tests/
 │   ├── conftest.py             # Mock LLM fixture + test app fixture
@@ -278,13 +278,13 @@ All configuration via environment variables (or `.env` file):
 
 The agent has access to three tools during its reasoning loop:
 
-### `calculate(expression: str)`
+### `calculate_expression(expression: str)`
 Evaluates mathematical expressions using a restricted `eval()` with whitelisted math functions. Returns the computed result.
 
-### `analyze_text(text: str)`
+### `analyze_text_statistics(text: str)`
 Returns text statistics: word count, character count (with/without spaces), sentence count, estimated reading time, and unique word count.
 
-### `knowledge_base(query: str)`
+### `search_knowledge_base(query: str)`
 Keyword-matches against a curated knowledge base covering AI/LLM concepts: RAG, agent architectures, LangGraph, MCP, prompt engineering, vector databases, fine-tuning, and evaluation.
 
 ---

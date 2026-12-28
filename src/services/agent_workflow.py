@@ -66,9 +66,9 @@ SYSTEM_PROMPT = """You are an AI agent that solves tasks by using tools. Follow 
 5. REPEAT until the task is complete, then provide your final answer
 
 Available tools:
-- calculate(expression: str) — Evaluate a mathematical expression
-- analyze_text(text: str) — Get statistics about a piece of text
-- knowledge_base(query: str) — Search the internal knowledge base for information
+- calculate_expression(expression: str) — Evaluate a mathematical expression (read-only)
+- analyze_text_statistics(text: str) — Get statistics about a piece of text (read-only)
+- search_knowledge_base(query: str) — Search the internal knowledge base for information (read-only)
 
 Rules:
 - Always call a tool when you need information or computation

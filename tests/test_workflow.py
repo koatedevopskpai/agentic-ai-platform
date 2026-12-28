@@ -96,8 +96,8 @@ async def test_workflow_tool_calls_tracked(test_app: AsyncClient) -> None:
 
 class TestModels:
     def test_tool_call_log(self) -> None:
-        tcl = ToolCallLog(tool="calculate", input='{"expression": "2+2"}', output="4", duration_ms=50)
-        assert tcl.tool == "calculate"
+        tcl = ToolCallLog(tool="calculate_expression", input='{"expression": "2+2"}', output="4", duration_ms=50)
+        assert tcl.tool == "calculate_expression"
         assert tcl.duration_ms == 50
 
     def test_agent_step(self) -> None:
